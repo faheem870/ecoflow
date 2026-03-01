@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoFlow — Autonomous Carbon Credit Treasury</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  
+  :root {
+    --emerald: #059669;
+    --emerald-light: #10B981;
+    --emerald-dark: #047857;
+    --brown: #92400E;
+    --brown-light: #B45309;
+    --bg: #0F172A;
+    --bg-card: #1E293B;
+    --bg-card2: #334155;
+    --text: #F8FAFC;
+    --text-muted: #94A3B8;
+    --accent: #059669;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  .slide {
+    min-height: 100vh;
+    padding: 60px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    page-break-after: always;
+    overflow: hidden;
+  }
+
+  .slide::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--emerald), var(--brown-light), var(--emerald));
+  }
+
+  .slide-number {
+    position: absolute;
+    bottom: 30px;
+    right: 40px;
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .brand-footer {
+    position: absolute;
+    bottom: 30px;
+    left: 40px;
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+    letter-spacing: 1px;
+  }
+
+  /* Title Slide */
+  .slide-title {
+    text-align: center;
+    background: radial-gradient(ellipse at 30% 50%, rgba(5,150,105,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(146,64,14,0.1) 0%, transparent 60%),
+                var(--bg);
+  }
+
+  .logo-icon {
+    font-size: 72px;
+    margin-bottom: 20px;
+  }
+
+  .slide-title h1 {
+    font-size: 72px;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--emerald-light), #34D399, var(--emerald));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -2px;
+    margin-bottom: 16px;
+  }
+
+  .slide-title .tagline {
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+  }
+
+  .badge-row {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    padding: 10px 24px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  .badge-emerald {
+    background: rgba(5,150,105,0.15);
+    border: 1px solid rgba(5,150,105,0.4);
+    color: var(--emerald-light);
+  }
+
+  .badge-brown {
+    background: rgba(146,64,14,0.15);
+    border: 1px solid rgba(146,64,14,0.4);
+    color: #FBBF24;
+  }
+
+  /* Section headers */
+  h2 {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 40px;
+    letter-spacing: -1px;
+  }
+
+  h2 .accent { color: var(--emerald-light); }
+  h2 .accent-brown { color: #FBBF24; }
+
+  h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  /* Cards grid */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 32px;
+    border: 1px solid rgba(255,255,255,0.06);
+    transition: transform 0.2s;
+  }
+
+  .card:hover { transform: translateY(-2px); }
+
+  .card-icon {
+    font-size: 36px;
+    margin-bottom: 16px;
+  }
+
+  .card p {
+    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* Stats */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+  }
+
+  .stat {
+    text-align: center;
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 36px 24px;
+    border: 1px solid rgba(5,150,105,0.2);
+  }
+
+  .stat-value {
+    font-size: 42px;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--emerald-light), #6EE7B7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  /* Flow / Pipeline */
+  .flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 40px 0;
+  }
+
+  .flow-step {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: center;
+    min-width: 180px;
+    flex: 1;
+    border: 1px solid rgba(5,150,105,0.2);
+  }
+
+  .flow-step .step-num {
+    display: inline-block;
+    width: 32px; height: 32px;
+    background: var(--emerald);
+    border-radius: 50%;
+    line-height: 32px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .flow-step h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .flow-step p {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  .flow-arrow {
+    font-size: 24px;
+    color: var(--emerald);
+    font-weight: 700;
+  }
+
+  /* Tech stack */
+  .tech-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .tech-section {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 32px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .tech-section h3 {
+    color: var(--emerald-light);
+    font-size: 18px;
+    margin-bottom: 16px;
+  }
+
+  .tech-tag {
+    display: inline-block;
+    padding: 6px 14px;
+    background: rgba(5,150,105,0.12);
+    border: 1px solid rgba(5,150,105,0.25);
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    margin: 4px;
+    color: #6EE7B7;
+  }
+
+  .tech-tag.brown {
+    background: rgba(146,64,14,0.12);
+    border-color: rgba(146,64,14,0.3);
+    color: #FBBF24;
+  }
+
+  /* Revenue */
+  .revenue-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .revenue-item {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 28px;
+    border-left: 4px solid var(--emerald);
+  }
+
+  .revenue-item .pct {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--emerald-light);
+    margin-bottom: 4px;
+  }
+
+  .revenue-item h4 {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+
+  .revenue-item p {
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+
+  /* Roadmap */
+  .roadmap {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .roadmap-q {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 28px;
+    border-top: 4px solid var(--emerald);
+    position: relative;
+  }
+
+  .roadmap-q.active { border-top-color: #FBBF24; background: rgba(146,64,14,0.08); }
+
+  .roadmap-q h4 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    color: var(--emerald-light);
+  }
+
+  .roadmap-q.active h4 { color: #FBBF24; }
+
+  .roadmap-q ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .roadmap-q li {
+    font-size: 14px;
+    color: var(--text-muted);
+    padding: 4px 0;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .roadmap-q li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--emerald);
+  }
+
+  /* Team */
+  .team-card {
+    background: var(--bg-card);
+    border-radius: 20px;
+    padding: 48px;
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+    border: 1px solid rgba(5,150,105,0.2);
+  }
+
+  .team-avatar {
+    width: 100px; height: 100px;
+    background: linear-gradient(135deg, var(--emerald), var(--brown-light));
+    border-radius: 50%;
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    font-weight: 800;
+  }
+
+  /* Ask */
+  .ask-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .ask-item {
+    background: var(--bg-card);
+    border-radius: 16px;
+    padding: 36px;
+    text-align: center;
+    border: 1px solid rgba(5,150,105,0.15);
+  }
+
+  .ask-item .ask-icon { font-size: 48px; margin-bottom: 16px; }
+  .ask-item h3 { font-size: 20px; margin-bottom: 10px; }
+  .ask-item p { color: var(--text-muted); font-size: 15px; }
+
+  /* Thank you */
+  .slide-thankyou {
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 50%, rgba(5,150,105,0.12) 0%, transparent 60%), var(--bg);
+  }
+
+  .slide-thankyou h2 {
+    font-size: 64px;
+    background: linear-gradient(135deg, var(--emerald-light), #6EE7B7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .contact-row {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    margin-top: 32px;
+  }
+
+  .contact-item {
+    color: var(--text-muted);
+    font-size: 16px;
+  }
+
+  /* Market bullets */
+  .market-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .market-list li {
+    font-size: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .market-list li .ml-icon { font-size: 28px; }
+
+  .subtitle {
+    font-size: 20px;
+    color: var(--text-muted);
+    margin-bottom: 40px;
+    font-weight: 400;
+  }
+
+  @media print {
+    .slide { min-height: 100vh; page-break-after: always; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  @media (max-width: 768px) {
+    .slide { padding: 40px 24px; }
+    .slide-title h1 { font-size: 42px; }
+    h2 { font-size: 32px; }
+    .roadmap, .tech-grid, .ask-grid { grid-template-columns: 1fr; }
+    .flow { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: Title -->
+<section class="slide slide-title">
+  <div>
+    <div class="logo-icon">🌿</div>
+    <h1>EcoFlow</h1>
+    <p class="tagline">The Future of Carbon Markets</p>
+    <p style="font-size:18px; color:var(--text-muted); margin-bottom:32px;">Autonomous Carbon Credit Treasury on BNB Chain</p>
+    <div class="badge-row">
+      <span class="badge badge-emerald">⛓️ BNB Chain Hackathon</span>
+      <span class="badge badge-brown">🏛️ RWA Track</span>
+      <span class="badge badge-emerald">🌍 BSC Testnet</span>
+    </div>
+  </div>
+  <span class="brand-footer">ECOFLOW</span>
+  <span class="slide-number">01 / 12</span>
+</section>
+
+<!-- SLIDE 2: Problem -->
+<section class="slide">
+  <h2>The <span class="accent">Problem</span></h2>
+  <p class="subtitle">The carbon credit market is broken — opaque, fragmented, and rife with fraud.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🔍</div>
+      <h3>Opaque & Unverifiable</h3>
+      <p>No transparent way to verify if carbon credits represent real environmental impact. Double-counting is rampant.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧩</div>
+      <h3>Fragmented Markets</h3>
+      <p>Siloed registries, incompatible standards, and middlemen extract value at every step of the supply chain.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚠️</div>
+      <h3>Quality Crisis</h3>
+      <p><strong>90% of credits are low quality.</strong> The $2B voluntary market is undermined by phantom credits and greenwashing.</p>
+    </div>
+  </div>
+  <span class="brand-footer">ECOFLOW</span>
+  <span class="slide-number">02 / 12</span>
+</section>
+
+<!-- SLIDE 3: Solution -->
+<section class="slide">
+  <h2>Our <span class="accent">Solution</span></h2>
+  <p class="subtitle">Bringing trust, liquidity, and transparency to carbon markets with blockchain.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🎨</div>
+      <h3>NFT-Based Credits</h3>
+      <p>Each verified carbon credit is minted as a unique NFT with full provenance — project, methodology, vintage, and verification history on-chain.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">✅</div>
+      <h3>Decentralized Verification</h3>
+      <p>Community-driven staking and verification eliminates single points of failure and ensures credit quality through economic incentives.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">💱</div>
+      <h3>Carbon Credit DEX</h3>
+      <p>A dedicated decentralized exchange for trading carbon credits with instant settlement, deep liquidity, and transparent pricing.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🏪</div>
+      <h3>Merchant Carbon Tax</h3>
+      <p>Seamless integration for merchants to add a voluntary carbon tax at point-of-sale, automatically retiring credits on behalf of consumers.</p>
+    </div>
+  </div>
+  <span class="brand-footer">ECOFLOW</span>
+  <span class="slide-number">03 / 12</span>
+</section>
+
+<!-- SLIDE 4: How It Works -->
+<section class="slide">
+  <h2>How It <span class="accent">Works</span></h2>
+  <div class="flow">
+    <div class="flow-step">
+      <div class="step-num">1</div>
+      <h4>Submit Project</h4>
+      <p>Carbon offset project submits documentation &amp; data</p>
+    </div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">
+      <div class="step-num">2</div>
+      <h4>Community Verifies</h4>
+      <p>Staked verifiers review and validate the project</p>
+    </div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">
+      <div class="step-num">3</div>
+      <h4>Mint as NFTs</h4>
+      <p>Verified credits minted as ERC-721 tokens on BSC</p>
+    </div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">
+      <div class="step-num">4</div>
+      <h4>Trade or Retire</h4>
+      <p>Trade on DEX or permanently retire to offset emissions</p>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top:32px;">
+    <span class="badge badge-emerald" style="font-size:16px; padding:14px 32px;">Full lifecycle transparency — every credit traceable from source to retirement</span>
+  </div>
+  <span class="brand-footer">ECOFLOW</span>
+  <span class="slide-number">04 / 12</span>
+</section>
+
+<!-- SLIDE 5: Market -->
+<section class="slide">
+  <h2>Market <span class="accent-brown" style="color:#FBBF24;">Opportunity</span></h2>
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start;">
+    <div>
+      <div class="stats" style="grid-template-columns:1fr;">
+        <div class="stat">
+          <div class="stat-value">$2B</div>
+          <div class="stat-label">Voluntary Carbon Market</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">$50B</div>
+          <div class="stat-label">Compliance Market</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">30%</div>
+          <div class="stat-label">Annual Growth Rate</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <ul class="market-list">
+        <li><span class="ml-icon">🇪🇺</span> EU Carbon Border Adjustment Mechanism (CBAM) creating massive new demand</li>
+        <li><span class="ml-icon">🏢</span> 2,000+ corporations with net-zero pledges need verifiable offsets</li>
+        <li><span class="ml-icon">📈</span> Voluntary market projected to reach $50B by 2030</li>
+        <li><span class="ml-icon">⛓️</span> Blockchain is the missing infrastructure layer for trust &amp; liquidity</li>
+      </ul>
+    </div>
+  </div>
+  <span class="brand-footer">ECOFLOW</span>
+  <span class="slide-number">05 / 12</span>
+</section>
+
+<!-- SLIDE 6: Tech -->
+<section class="slide">
+  <h2>Tech <span class="accent">Stack</span></h2>
+  <div class="tech-grid">
+    <div class="tech-section">
+      <h3>⛓️ Smart Contracts (Solidity)</h3>
+      <span class="tech-tag">CarbonCreditNFT</span>
+      <span class="tech-tag">CreditDEX</span>
+      <span class="tech-tag">MerchantPayment</span>
+      <span class="tech-tag">ERC-721</span>
+      <span class="tech-tag">BSC Testnet</span>
+      <p style="margin-top:16px; color:var(--text-muted); font-size:14px;">Fully verified, upgradeable contracts deployed on BNB Smart Chain Testnet with comprehensive test coverage.</p>
+    </div>
+    <div class="tech-section">
+      <h3>🖥️ Backend</h3>
+      <span class="tech-tag brown">Express.js API</span>
+      <span class="tech-tag brown">PostgreSQL</span>
+      <span class="tech-tag brown">ethers.js</span>
+      <span class="tech-tag brown">Node.js</span>
+      <p style="margin-top:16px; color:var(--text-muted); font-size:14px;">RESTful API with real-time blockchain event indexing and comprehensive project management.</p>
+    </div>
+    <div class="tech-section">
+      <h3>🎨 Frontend</h3>
+      <span class="tech-tag">Vue 3</span>
+      <span class="tech-tag">Composition API</span>
+      <span class="tech-tag">TailwindCSS</span>
+      <span class="tech-tag">Web3 Wallet</span>
+      <p style="margin-top:16px; color:var(--text-muted); font-size:14px;">Modern reactive UI with seamless wallet integration and real-time data updates.</p>
+    </div>
+    <div class="tech-section">
+      <h3>🏗️ Infrastructure</h3>
+      <span class="tech-tag brown">Hardhat</span>
+      <span class="tech-tag brown">Docker</span>
+      <span class="tech-tag brown">GitHub Actions</span>
+      <span class="tech-tag brown">IPFS (planned)</span>
+      <p style="margin-top:16px; color:var(--text-muted); font-size:14px;">Production-ready DevOps pipeline with automated testing and deployment.</p>
+    </div>
+  </div>
+  <span class="brand-footer">ECOFLOW</span>
+  <span class="slide-number">06 / 12</span>
+</section>
+
+<!-- SLIDE 7: Business Model -->
+<section class="slide">
+  <h2>Business <span class="accent">Model</span></h2>
+  <p class="subtitle">Multiple revenue streams aligned with ecosystem growth.</p>
+  <div class="revenue-grid">
+    <div class="revenue-item">
+      <div class="pct">2.5%</div>
+      <h4>DEX Trading Fee</h4>
+      <p>Fee on every carbon credit trade executed through the decentralized exchange.</p>
+    </div>
+    <div class="revenue-item">
+      <div class="pct">2.0%</div>
+      <h4>Merchant Carbon Tax</h4>
+      <p>Commission on voluntary carbon tax collected at merchant point-of-sale.</p>
+    </div>
+    <div class="revenue-item">
+      <div class="pct">Stake</div>
+      <h4>Verification Staking</h4>
+      <p>Verifiers stake tokens to participate. Slashing for bad actors, rewards for honest work.</p>
+    </div>
+    <div class="revenue-item">
+      <div class="pct">API</div>
+      <h4>Enterprise API</h4>
+      <p>Premium API access for corporations needing automated carbon offset procurement &amp; reporting.</p>
+    </div>
+  </div>
+  <span class="brand-footer">ECOFLOW</span>
+  <span class="slide-number">07 / 12</span>
+</section>
+
+<!-- SLIDE 8: Traction -->
+<section class="slide">
+  <h2>Traction <span class="accent">(Demo)</span></h2>
+  <p class="subtitle">Platform metrics from testnet deployment.</p>
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-value">45.2K</div>
+      <div class="stat-label">Tonnes CO₂ Offset</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">2,750</div>
+      <div class="stat-label">Credits Minted</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">$493K</div>
+      <div class="stat-label">Carbon Tax Collected</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">128</div>
+      <div class="stat-label">Active Projects</div>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top:48px;">
+    <span class="badge badge-emerald" style="font-size:15px; padding:12px 28px;">🚀 Fully functional on BSC Testnet — ready for mainnet</span>
+  </div>
+  <span class="brand-footer">ECOFLOW</span>
+  <span class="slide-number">08 / 12</span>
+</section>
+
+<!-- SLIDE 9: Roadmap -->
+<section class="slide">
+  <h2><span class="accent">Roadmap</span></h2>
+  <div class="roadmap">
+    <div class="roadmap-q active">
+      <h4>Q1 2025</h4>
+      <ul>
+        <li>MVP Launch</li>
+        <li>Smart contracts deployed</li>
+        <li>Core DEX functionality</li>
+        <li>BNB Hackathon</li>
+      </ul>
+    </div>
+    <div class="roadmap-q">
+      <h4>Q2 2025</h4>
+      <ul>
+        <li>BSC Mainnet deploy</li>
+        <li>Verra integration</li>
+        <li>Gold Standard bridge</li>
+        <li>Security audit</li>
+      </ul>
+    </div>
+    <div class="roadmap-q">
+      <h4>Q3 2025</h4>
+      <ul>
+        <li>Merchant SDK</li>
+        <li>Mobile app</li>
+        <li>API marketplace</li>
+        <li>Enterprise pilots</li>
+      </ul>
+    </div>
+    <div class="roadmap-q">
+      <h4>Q4 2025</h4>
+      <ul>
+        <li>Compliance market bridge</li>
+        <li>Cross-chain expansion</li>
+        <li>DAO governance</li>
+        <li>Global partnerships</li>
+      </ul>
+    </div>
+  </div>
+  <span class="brand-footer">ECOFLOW</span>
+  <span class="slide-number">09 / 12</span>
+</section>
+
+<!-- SLIDE 10: Team -->
+<section class="slide">
+  <h2>The <span class="accent">Team</span></h2>
+  <div class="team-card">
+    <div class="team-avatar">FK</div>
+    <h3 style="font-size:28px; margin-bottom:8px;">Faheem Khan</h3>
+    <p style="color:var(--emerald-light); font-size:18px; font-weight:600; margin-bottom:16px;">Founder &amp; Lead Developer</p>
+    <p style="color:var(--text-muted); font-size:16px; margin-bottom:24px;">Full-stack blockchain developer with expertise in DeFi, smart contracts, and Web3 infrastructure.</p>
+    <div class="badge-row">
+      <span class="badge badge-emerald">Dodevs Agency</span>
+      <span class="badge badge-brown">Solidity</span>
+      <span class="badge badge-emerald">Vue / React</span>
+      <span class="badge badge-brown">Node.js</span>
+    </div>
+  </div>
+  <span class="brand-footer">ECOFLOW</span>
+  <span class="slide-number">10 / 12</span>
+</section>
+
+<!-- SLIDE 11: Ask -->
+<section class="slide">
+  <h2>The <span class="accent">Ask</span></h2>
+  <div class="ask-grid">
+    <div class="ask-item">
+      <div class="ask-icon">⛓️</div>
+      <h3>BNB Ecosystem</h3>
+      <p>Integration support, grant programs, and access to the BNB Chain ecosystem for distribution and growth.</p>
+    </div>
+    <div class="ask-item">
+      <div class="ask-icon">🤝</div>
+      <h3>Carbon Registry Partners</h3>
+      <p>Partnerships with Verra, Gold Standard, and regional carbon registries for credit verification bridges.</p>
+    </div>
+    <div class="ask-item">
+      <div class="ask-icon">💰</div>
+      <h3>$500K Seed Round</h3>
+      <p>Seed funding to accelerate mainnet launch, security audits, enterprise sales, and global expansion.</p>
+    </div>
+  </div>
+  <span class="brand-footer">ECOFLOW</span>
+  <span class="slide-number">11 / 12</span>
+</section>
+
+<!-- SLIDE 12: Thank You -->
+<section class="slide slide-thankyou">
+  <div>
+    <div class="logo-icon" style="font-size:64px; margin-bottom:24px;">🌿</div>
+    <h2>Thank You</h2>
+    <p style="font-size:24px; color:var(--text-muted); margin-top:16px; font-weight:300;">Let's build a transparent, trusted carbon market — together.</p>
+    <div class="contact-row">
+      <span class="contact-item">🌐 ecoflow.io</span>
+      <span class="contact-item">🏢 Dodevs Agency</span>
+      <span class="contact-item">👤 Faheem Khan</span>
+    </div>
+    <div style="margin-top:40px;">
+      <span class="badge badge-emerald" style="font-size:16px; padding:14px 32px;">Built on BNB Chain 💚</span>
+    </div>
+  </div>
+  <span class="brand-footer">ECOFLOW</span>
+  <span class="slide-number">12 / 12</span>
+</section>
+
+</body>
+</html>

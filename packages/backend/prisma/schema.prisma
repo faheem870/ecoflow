@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id            String         @id @default(uuid())
+  name          String
+  description   String
+  location      String
+  methodology   String
+  estimatedCredits Int
+  status        String         @default("pending") // pending, verified, rejected
+  ownerWallet   String
+  imageUrl      String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  verifications Verification[]
+  carbonCredits CarbonCredit[]
+}
+
+model Verification {
+  id             String   @id @default(uuid())
+  projectId      String
+  project        Project  @relation(fields: [projectId], references: [id])
+  verifierWallet String
+  status         String   @default("pending") // pending, approved, rejected
+  notes          String?
+  score          Int?     // 0-100
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model CarbonCredit {
+  id          String   @id @default(uuid())
+  projectId   String
+  project     Project  @relation(fields: [projectId], references: [id])
+  tokenId     Int?     // on-chain NFT token ID
+  tonnes      Float
+  priceUsd    Float
+  ownerWallet String
+  status      String   @default("active") // active, listed, sold, retired
+  vintage     Int      // year
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Merchant {
+  id            String    @id @default(uuid())
+  name          String
+  walletAddress String    @unique
+  category      String
+  totalReceived Float     @default(0)
+  totalCarbonTax Float    @default(0)
+  registered    Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  payments      Payment[]
+}
+
+model Payment {
+  id           String   @id @default(uuid())
+  merchantId   String
+  merchant     Merchant @relation(fields: [merchantId], references: [id])
+  payerWallet  String
+  amount       Float
+  carbonTax    Float
+  txHash       String?
+  createdAt    DateTime @default(now())
+}
+
+model EnvironmentalData {
+  id          String   @id @default(uuid())
+  metric      String   // total_credits, total_retired, total_offset_tonnes, etc.
+  value       Float
+  date        DateTime @default(now())
+}
